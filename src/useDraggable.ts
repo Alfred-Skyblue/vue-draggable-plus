@@ -91,7 +91,21 @@ export interface UseDraggableReturn extends Pick<Sortable, SortableMethod> {
   resume: () => void
 }
 
-export interface UseDraggableOptions<T> extends Options {
+type DraggableEventOptionKey =
+  | 'onStart'
+  | 'onEnd'
+  | 'onAdd'
+  | 'onClone'
+  | 'onChoose'
+  | 'onUnchoose'
+  | 'onUpdate'
+  | 'onSort'
+  | 'onRemove'
+  | 'onFilter'
+  | 'onChange'
+
+export interface UseDraggableOptions<T>
+  extends Omit<Options, DraggableEventOptionKey> {
   clone?: (element: T) => T
   immediate?: boolean
   customUpdate?: (event: DraggableEvent<T>) => void
